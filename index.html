@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MYLAUNCHER v17.9 (.NET 8) // S.T.A.L.K.E.R. ANOMALY</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" onclick="navigate('home'); return false;">
+        <span class="brand-logo">MYLAUNCHER</span>
+        <span class="brand-ver">v17.9 ALPHA</span>
+      </a>
+      <nav class="main-nav">
+        <button class="nav-link active" data-page="home" onclick="navigate('home')">Обзор и скачивание</button>
+        <button class="nav-link" data-page="demo" onclick="navigate('demo')">Живой интерфейс</button>
+        <button class="nav-link" data-page="mods" onclick="navigate('mods')">Примеры модов и ссылки</button>
+        <button class="nav-link" data-page="changelog" onclick="navigate('changelog')">Обновления</button>
+        <button class="nav-link" data-page="faq" onclick="navigate('faq')">Инструкция и связь</button>
+      </nav>
+      <div class="nav-actions">
+        <div class="theme-dots">
+          <button class="dot active" style="background:#f4f4f5" onclick="setTheme('#f4f4f5', this)" title="MONO"></button>
+          <button class="dot" style="background:#f59e0b" onclick="setTheme('#f59e0b', this)" title="AMBER"></button>
+          <button class="dot" style="background:#34d399" onclick="setTheme('#34d399', this)" title="EMERALD"></button>
+          <button class="dot" style="background:#60a5fa" onclick="setTheme('#60a5fa', this)" title="ICE"></button>
+        </div>
+        <a href="https://drive.google.com/file/d/1OZLvAfQKl6Sh4ZtWxoRo8ZB4-eK_N8_a/view?usp=sharing" target="_blank" class="btn btn-accent"> Скачать v17.9</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="page-home" class="page active">
+      <div class="hero-grid">
+        <div>
+          <div class="telemetry-pill"><span class="pulse-dot"></span><span>ALPHA BUILD • В АКТИВНОЙ РАЗРАБОТКЕ И ТЕСТИРОВАНИИ • NTFS HARDLINKS</span></div>
+          <h1>Лёгкий командный центр для твоей сборки <span>Anomaly</span></h1>
+          <p class="hero-sub"><strong>Альфа-версия</strong> автономного менеджера модов для S.T.A.L.K.E.R. Anomaly на <strong>.NET 8 WPF</strong>. Проект активно тестируется и допиливается, но уже сейчас полностью доступен для скачивания, деплоя через NTFS HardLinks и установки базовых модов.</p>
+          <div class="hero-btns">
+            <a href="https://drive.google.com/file/d/1OZLvAfQKl6Sh4ZtWxoRo8ZB4-eK_N8_a/view?usp=sharing" target="_blank" class="btn btn-accent btn-lg"> Скачать MYLAUNCHER v17.9</a>
+            <button class="btn btn-lg" onclick="navigate('demo')">Посмотреть интерфейс</button>
+            <button class="btn btn-lg" onclick="navigate('mods')">Где брать моды</button>
+          </div>
+          <div class="hero-stats">
+            <div><span class="stat-val">&lt; 0.3 сек</span><span class="stat-lbl">HardLink Deploy</span></div>
+            <div><span class="stat-val">FOMOD + BAIN</span><span class="stat-lbl">Умный установщик</span></div>
+            <div><span class="stat-val">5 категорий</span><span class="stat-lbl">Автосортировка</span></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="card-header-mono">// ПОШАГОВАЯ УСТАНОВКА (ДЕЛАТЬ СТРОГО ПО ПУНКТАМ)</div>
+        <ol class="steps-list">
+          <li><strong>Установи .NET 8.0 Desktop Runtime (x64)</strong><span>Без этого компонента от Microsoft лаунчер не запустится. Кнопка скачивания есть ниже.</span></li>
+          <li><strong>Подготовь чистую S.T.A.L.K.E.R. Anomaly 1.5.2 / 1.5.3</strong><span>Распакуй игру строго на диск с <strong>NTFS</strong> (например, <code>C:\games\Anomaly</code>) - не в Program Files.</span></li>
+          <li><strong>Скачай и распакуй MYLAUNCHER v17.9 ALPHA</strong><span>Распакуй архив с Google Диска в отдельную папку рядом с игрой (<code>C:\games\MyLauncher</code>).</span></li>
+          <li><strong>Укажи две папки в  Настройках</strong><span>Запусти <code>MyLauncher.exe</code> → нажми <strong> Настройки</strong> → укажи путь к игре и папку, куда качаешь моды.</span></li>
+          <li><strong>Устанавливай моды и жми « ИГРАТЬ»</strong><span>Нажми <strong>«+ Установить мод»</strong> → выбери архив <code>.7z/.zip/.rar</code> → нажми <strong>«Сортировка модов»</strong> и запускай игру.</span></li>
+        </ol>
+          <button class="link-btn" onclick="navigate('faq')">Инструкция и обратная связь →</button>
+        </div>
+      </div>
+
+            <!-- Сравнение с MO2 -->
+      <div class="compare-section">
+        <div class="kicker">// WHY MYLAUNCHER?</div>
+        <h2>Чем MYLAUNCHER лучше громоздкого Mod Organizer 2</h2>
+        <p class="sec-sub">Создан специально под S.T.A.L.K.E.R. Anomaly, чтобы не тратить время на ручную настройку.</p>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Параметр</th>
+                <th>Обычный Mod Organizer 2</th>
+                <th class="hl-col">MYLAUNCHER v17.9 (.NET 8)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Подключение модов к игре</td>
+                <td class="dim-txt">Виртуальная ФС (USVFS), долгий старт</td>
+                <td class="hl-col"><strong>Мгновенные NTFS HardLinks</strong> (&lt; 0.3 сек)</td>
+              </tr>
+              <tr>
+                <td>Сортировка порядка загрузки</td>
+                <td class="dim-txt">Ручное перетаскивание сотен модов</td>
+                <td class="hl-col"><strong>Автосортировка в 1 клик</strong> по 5 категориям</td>
+              </tr>
+              <tr>
+                <td>Установка FOMOD и BAIN</td>
+                <td class="dim-txt">Сухой английский текст без пояснений</td>
+                <td class="hl-col"><strong>Умный мастер</strong> с русскими подсказками под BaS/SSS</td>
+              </tr>
+              <tr>
+                <td>Вылеты и краш-логи</td>
+                <td class="dim-txt">Искать <code>xray.log</code> вручную в папках</td>
+                <td class="hl-col"><strong>Встроенный аудит</strong> + кнопка «Дамп для ИИ»</td>
+              </tr>
+              <tr>
+                <td>Настройка графики и сейвов</td>
+                <td class="dim-txt">Править <code>user.ltx</code> через Блокнот</td>
+                <td class="hl-col"><strong>Калибровка под железо ПК</strong> + Паспорт сталкера</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6 ключевых возможностей -->
+      <div class="bento-section">
+        <div class="kicker">// CORE ARCHITECTURE</div>
+        <h2>Всё управление сборкой в одном окне</h2>
+        <div class="bento-grid">
+          <div class="bento-card">
+            <div class="bento-ico"></div>
+            <h4>Без дублирования на SSD</h4>
+            <p>Жёсткие ссылки Windows связывают папку <code>mods</code> с <code>gamedata</code> без копирования 30+ ГБ файлов.</p>
+          </div>
+          <div class="bento-card">
+            <div class="bento-ico">�</div>
+            <h4>FOMOD &amp; BAIN из коробки</h4>
+            <p>Поддерживает сложные архивы <code>.7z / .zip / .rar</code>, сам распознаёт патчи совместимости и ставит их куда нужно.</p>
+          </div>
+          <div class="bento-card">
+            <div class="bento-ico">�</div>
+            <h4>Пульс сборки и аудит</h4>
+            <p>Проверяет порядок шейдеров, пересечения Lua-скриптов и моментально находит <code>FATAL ERROR</code> в логах.</p>
+          </div>
+          <div class="bento-card">
+            <div class="bento-ico">🎛</div>
+            <h4>Умная графика под твой ПК</h4>
+            <p>Определяет видеокарту, процессор и ОЗУ, настраивая плотность травы, тени и солнечные лучи с авто-бэкапом.</p>
+          </div>
+          <div class="bento-card">
+            <div class="bento-ico"></div>
+            <h4>Паспорт сталкера и сейвы</h4>
+            <p>Читает локацию и группировку прямо из файлов <code>.scop</code> и запускает последнее сохранение в один клик.</p>
+          </div>
+          <div class="bento-card">
+            <div class="bento-ico">🎨</div>
+            <h4>OLED-темы и отклик</h4>
+            <p>Нативный интерфейс на .NET 8 WPF без тормозов с выбором цветовых схем (MONO, AMBER, EMERALD, ICE).</p>
+          </div>
+        </div>
+      </div>
+      <div id="dl-sec" class="download-panel">
+        <div>
+          <div class="kicker">// PUBLIC RELEASE FOR FRIENDS</div>
+          <h2>Скачать MYLAUNCHER v17.9 (.NET 8)</h2>
+          <p>Готовый дистрибутив без лишних файлов. Включает базу описаний и правила сортировки.</p>
+          <div class="sys-reqs">
+            <span><strong>ОС:</strong> Windows 10 / 11 (x64)</span>
+            <span><strong>Runtime:</strong> .NET 8.0 Desktop</span>
+            <span><strong>Диск:</strong> NTFS</span>
+          </div>
+        </div>
+        <div class="dl-buttons">
+          <a href="https://drive.google.com/file/d/1OZLvAfQKl6Sh4ZtWxoRo8ZB4-eK_N8_a/view?usp=sharing" target="_blank" class="btn btn-accent btn-lg"> Скачать с Google Диска</a>
+          <a href="https://microsoft.com" target="_blank" class="btn">Скачать .NET 8 Runtime</a>
+        </div>
+      </div>
+    </section>
+    <section id="page-demo" class="page">
+      <div class="page-intro">
+        <div><div class="kicker">// REAL SCREENSHOTS &amp; INTERACTIVE UI</div><h2>Пример лично моей сборки в интерфейсе MYLAUNCHER v17.9</h2></div>
+        <p>Здесь показан <strong>только пример лично моей сборки</strong> (с авторскими хотфиксами) - сама сборка и лаунчер находятся в <strong>альфа-тесте и постоянно допиливаются</strong>, но лаунчер уже готов для установки базовых модов.</p>
+      </div>
+
+      <div class="app-window">
+        <div class="win-bar">
+          <div>MYLAUNCHER &nbsp;v17.9 (.NET 8) &nbsp;//&nbsp; S.T.A.L.K.E.R. ANOMALY &nbsp;[STANDALONE] &nbsp;&nbsp; ⏱ В Зоне: 2 ч 12 мин</div>
+          <div><span class="win-badge"><span class="pulse-dot"></span> В ИГРЕ • ANOMALY DX11</span> &nbsp; <button class="win-gear-btn" onclick="openSettingsModal()"> Настройки</button></div>
+        </div>
+
+        <div class="top-bar">
+          <div class="top-left">
+            <strong class="app-brand-txt">MYLAUNCHER</strong>
+            
+            <button class="tab-pill active" onclick="switchTab('mods', this)">МОДЫ</button>
+            <button class="tab-pill" onclick="switchTab('diag', this)">ДИАГНОСТИКА</button>
+            <button class="tab-pill" onclick="switchTab('gfx', this)">ГРАФИКА</button>
+            <button class="tab-pill" onclick="switchTab('saves', this)">СЕЙВЫ</button>
+          </div>
+          <div class="top-right">
+            <a href="https://drive.google.com/file/d/1OZLvAfQKl6Sh4ZtWxoRo8ZB4-eK_N8_a/view?usp=sharing" target="_blank" class="btn btn-accent" style="height:30px; font-size:12px;"> Скачать лаунчер</a>
+          </div>
+        </div>
+
+        <div id="tab-mods" class="app-body">
+          <div class="panel-card">
+            <div class="filter-bar">
+              <button class="mini-btn active" onclick="filterMods('ALL', this)">ВСЕ</button>
+              <button class="mini-btn" onclick="filterMods('ON', this)">ВКЛ</button>
+              <button class="mini-btn" onclick="filterMods('OFF', this)">ВЫКЛ</button>
+              <input id="mod-search" class="search-inp" type="text" placeholder="⌕ Поиск модов..." oninput="renderMods()" />
+              <button class="mini-btn accent-mini" onclick="openFomodModal()">+ Установить мод</button>
+            </div>
+            <div class="mod-head"><div>№</div><div>СТАТУС</div><div>НАЗВАНИЕ МОДА</div><div style="text-align:right;">ПОЗ.</div></div>
+            <div id="mods-container" class="mods-scroll"></div>
+          </div>
+
+          <div class="panel-card info-card">
+            <div>
+              <h3 id="d-title" style="font-size:21px;">Mod Configuration Menu</h3>
+              <div id="d-cat" class="cat-badge">ИНТЕРФЕЙС И БАЗА</div>
+              <div class="divider"></div>
+              <div class="info-lbl">ОПИСАНИЕ МОДА</div>
+              <p id="d-desc" class="info-desc"></p>
+              <div class="divider"></div>
+              <div class="info-lbl">ХАРАКТЕРИСТИКИ В СБОРКЕ</div>
+              <div class="spec-line">Статус: <strong id="d-status">Включён</strong></div>
+              <div class="spec-line">Номер / Позиция в MO2: <strong id="d-prio">001 • #01</strong></div>
+              <div class="spec-line">Файлов / Размер: <strong id="d-files">48 шт. (2.4 МБ)</strong></div>
+            </div>
+            <div class="card-grid-btns">
+              <button class="btn btn-accent" style="height:32px; font-size:12px;" onclick="toggleCurrentMod()">Включить / Выключить</button>
+              <button class="btn" style="height:32px; font-size:12px;" onclick="openConflictsModal()">Конфликты</button>
+            </div>
+          </div>
+        </div>
+        <!-- Внутреннее модальное окно лаунчера -->
+                <div id="tab-diag" class="diag-view" style="display:none;">
+          <div class="diag-cols">
+            <div>
+              <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+                <button class="mini-btn accent-mini" onclick="toast('Аудит выполнен: 0 ошибок!')"> Аудит сборки</button>
+                <button class="mini-btn" onclick="toast('Открыт последний xray.log')">� Краш-лог (xray.log)</button>
+                <button class="mini-btn" onclick="toast('Отчёт скопирован в буфер обмена')">Копировать</button>
+              </div>
+              <pre class="log-pre">=== ГЛУБОКИЙ АУДИТ СБОРКИ ===
+Движок DX11 AVX: OK   |   ReShade: Нет
+Модов: 51 вкл. / 0 выкл.   |   Файлов: 22219 шт. (29,64 ГБ)
+Свободно на диске C:\: 242,8 ГБ   |   Кэш шейдеров: 329
+
+[ПЕРЕСЕЧЕНИЯ LUA-СКРИПТОВ: 23 шт.] (Норма для патчей):
+  • rax_icon_layers.script -> побеждает [009. HD Inventory Icons]
+  • enhanced_animations.script -> побеждает [033. FDDA Redone]
+  • z_3d_scopes.script -> побеждает [016. Shader 3D Scopes BaS Patch]
+
+[ИТОГ: ИДЕАЛЬНО] Ошибок не найдено. Сборка стабильна!</pre>
+            </div>
+            <div>
+              <div class="ecg-card">ПУЛЬС В НОРМЕ • 60 BPM - АКТИВЕН</div>
+              <div class="stat-pill"><span>Статус проверки:</span><strong style="color:var(--green)">ОТЛИЧНО (0 ошибок)</strong></div>
+              <div class="stat-pill"><span>Всего (Игра + Моды):</span><strong>73,2 ГБ (моды: 29,64 ГБ)</strong></div>
+              <div class="stat-pill"><span>Конфликты скриптов:</span><strong style="color:var(--green)">23 шт. (патчи)</strong></div>
+              <div class="passport-box">
+                <div style="color:var(--accent); font-weight:700; margin-bottom:6px;"> ПАСПОРТ СТАЛКЕРА // СТАТУС ЗОНЫ</div>
+                <div>Последний сейв: <strong>stalker - autosave</strong></div>
+                <div>Рендер: DX11 AVX • 2560x1440 • PBR + SSS23</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+                                <div id="tab-gfx" class="diag-view" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <div>
+              <strong style="color:var(--fg-white); font-size:18px;">Настройки графики и движка</strong>
+              <div style="font-family:var(--font-mono); font-size:11.5px; color:var(--fg-gray); margin-top:2px;">NVIDIA GeForce RTX • DirectX 11 AVX • ОЗУ: 32 ГБ • NVMe SSD</div>
+            </div>
+            <div style="background:var(--bg-sub); border:1px solid var(--accent); border-radius:6px; padding:5px 12px; font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--accent);" id="gfx-mod-cnt">Изменённых: 0</div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <input type="text" placeholder="  Поиск по настройкам (трава, тени, DLSS, FOV, экран, FPS)..." oninput="document.querySelectorAll('.vodka-row').forEach(r => r.style.display = r.dataset.q.includes(this.value.toLowerCase()) ? 'flex' : 'none')" style="flex:1; min-width:220px; height:32px; background:var(--bg-sub); border:1px solid var(--border); border-radius:6px; padding:0 12px; color:var(--fg-white); font-size:12.5px;" />
+            <button class="mini-btn accent-mini" onclick="toast('Калибровка под железо ПК выполнена!')"> Авто под ПК</button>
+            <button class="mini-btn" onclick="toast('Профиль: Производительность')"> Производительность</button>
+            <button class="mini-btn" onclick="toast('Профиль: Баланс')"> Баланс</button>
+            <button class="mini-btn" onclick="toast('Профиль: Качество')"> Качество</button>
+          </div>
+
+          <div style="background:var(--bg-sub); border:1px solid var(--border); border-radius:6px; padding:7px 12px; margin-bottom:12px; font-family:var(--font-mono); font-size:11.5px; color:var(--green);">
+             Движок DX11 AVX: Проверен &nbsp;&nbsp;&nbsp;  NVIDIA DLSS / Streamline: Готов (RTX) &nbsp;&nbsp;&nbsp;  S.T.A.L.K.E.R. 2 Bolt &amp; SSS 24: Активны
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="vodka-row" data-q="режим окна без рамки экран" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:var(--bg-sub); border:1px solid var(--border); border-radius:7px; padding:10px 14px;">
+              <div><div style="font-weight:600; font-size:13px; color:var(--fg-white);">Режим окна</div><div style="font-size:11.5px; color:var(--fg-gray);">Рекомендуется «Без рамки» для мгновенного Alt+Tab</div></div>
+              <div style="display:flex; gap:3px; background:var(--bg-card); padding:3px; border-radius:6px; border:1px solid var(--border);">
+                <button class="mini-btn accent-mini" onclick="setSeg(this, 'mode', 'Без рамки')">Без рамки</button>
+                <button class="mini-btn" onclick="setSeg(this, 'mode', 'На весь экран')">На весь экран</button>
+                <button class="mini-btn" onclick="setSeg(this, 'mode', 'В окне')">В окне</button>
+              </div>
+            </div>
+            <div class="vodka-row" data-q="апскейлер dlss fsr sss 24" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:var(--bg-sub); border:1px solid var(--border); border-radius:7px; padding:10px 14px;">
+              <div><div style="font-weight:600; font-size:13px; color:var(--fg-white);">Апскейлер (SSS 24)</div><div style="font-size:11.5px; color:var(--fg-gray);">DLSS 4.5 для видеокарт RTX или AMD FSR 3.1 для повышения FPS</div></div>
+            <div id="site-ups-qual" class="vodka-row" data-q="качество апскейлинга dlaa" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:var(--bg-sub); border:1px solid var(--border); border-radius:7px; padding:10px 14px; transition:opacity 0.2s;">
+              <div><div style="font-weight:600; font-size:13px; color:var(--fg-white);">Качество апскейлинга</div><div style="font-size:11.5px; color:var(--fg-gray);">Доступно только при включённом DLSS или FSR выше</div></div>
+              <div style="display:flex; gap:3px; background:var(--bg-card); padding:3px; border-radius:6px; border:1px solid var(--border);">
+                <button class="mini-btn accent-mini" onclick="setSeg(this, 'qual', 'DLAA')">Native / DLAA</button>
+                <button class="mini-btn" onclick="setSeg(this, 'qual', 'Качество')">Качество</button>
+                <button class="mini-btn" onclick="setSeg(this, 'qual', 'Баланс')">Баланс</button>
+              </div>
+            </div>
+              <div style="display:flex; gap:3px; background:var(--bg-card); padding:3px; border-radius:6px; border:1px solid var(--border);">
+                <button class="mini-btn" onclick="setSeg(this, 'upscaler', 'Выкл'); document.getElementById('site-ups-qual').style.opacity='0.42'; document.getElementById('site-ups-qual').style.pointerEvents='none'">Выкл</button>
+                <button class="mini-btn accent-mini" onclick="setSeg(this, 'upscaler', 'DLSS'); document.getElementById('site-ups-qual').style.opacity='1'; document.getElementById('site-ups-qual').style.pointerEvents='auto'">DLSS</button>
+                <button class="mini-btn" onclick="setSeg(this, 'upscaler', 'FSR'); document.getElementById('site-ups-qual').style.opacity='1'; document.getElementById('site-ups-qual').style.pointerEvents='auto'">FSR</button>
+              </div>
+            </div>
+            <div class="vodka-row" data-q="лимит частоты кадров fps" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:var(--bg-sub); border:1px solid var(--border); border-radius:7px; padding:10px 14px;">
+              <div><div style="font-weight:600; font-size:13px; color:var(--fg-white);">Лимит частоты кадров (FPS)</div><div style="font-size:11.5px; color:var(--fg-gray);">Ограничение FPS снижает нагрев и стабилизирует время кадра</div></div>
+              <div style="display:flex; gap:3px; background:var(--bg-card); padding:3px; border-radius:6px; border:1px solid var(--border);">
+                <button class="mini-btn accent-mini" onclick="setSeg(this, 'fps', 'Авто')">Авто</button>
+                <button class="mini-btn" onclick="setSeg(this, 'fps', '60')">60</button>
+                <button class="mini-btn" onclick="setSeg(this, 'fps', '120')">120</button>
+                <button class="mini-btn" onclick="setSeg(this, 'fps', '144')">144</button>
+              </div>
+            </div>
+            <div class="vodka-row" data-q="густота травы кустов fov" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:var(--bg-sub); border:1px solid var(--border); border-radius:7px; padding:10px 14px;">
+              <div><div style="font-weight:600; font-size:13px; color:var(--fg-white);">Густота травы: <strong id="v-dens" style="color:var(--accent);">0.44</strong> &nbsp;|&nbsp; FOV: <strong id="v-fov" style="color:var(--accent);">75</strong>°</div><div style="font-size:11.5px; color:var(--fg-gray);">Плавная регулировка плотности растительности и угла обзора</div></div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <input type="range" min="0.15" max="0.90" step="0.01" value="0.44" oninput="document.getElementById('v-dens').textContent=this.value; setGfxParam('dens', this.value)" style="width:105px; accent-color:var(--accent);" />
+                <input type="range" min="55" max="100" step="1" value="75" oninput="document.getElementById('v-fov').textContent=this.value; setGfxParam('fov', this.value)" style="width:105px; accent-color:var(--accent);" />
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="btn btn-accent" onclick="resetGfxCnt('Настройки графики записаны в user.ltx (бэкап создан)!')"> Применить настройки</button>
+            <button class="btn" onclick="resetGfxCnt('Несохранённые изменения сброшены')"> Сбросить несохранённое</button>
+          </div>
+        </div>
+
+
+
+
+        <div id="tab-saves" class="diag-view" style="display:none;">
+          <div class="saves-grid">
+            <div>
+              <div style="font-weight:700; color:var(--accent); margin-bottom:10px;">МЕНЕДЖЕР СОХРАНЕНИЙ ЗОНЫ</div>
+              <div class="save-row active" onclick="selectSave(this, 'stalker - autosave', 'Кордон (l01_escape)', 'Сталкер (Одиночка)', '14.12.2026 20:57:21')">14.12 20:57 | stalker - autosave (1459 КБ)</div>
+              <div class="save-row" onclick="selectSave(this, 'stalker - quicksave_1', 'Свалка (l02_garbage)', 'Сталкер (Одиночка)', '13.12.2026 04:34:10')">13.12 04:34 | stalker - quicksave_1 (1456 КБ)</div>
+              <div class="save-row" onclick="selectSave(this, 'stalker - quicksave_5', 'Бар «100 Рентген» (l05_bar)', 'Долг', '13.12.2026 04:31:05')">13.12 04:31 | stalker - quicksave_5 (1456 КБ)</div>
+              <div class="save-row" onclick="selectSave(this, 'stalker - autosave_2', 'НИИ Агропром (l03_agroprom)', 'Сталкер (Одиночка)', '12.12.2026 22:14:44')">12.12 22:14 | stalker - autosave_2 (1452 КБ)</div>
+              <div style="margin-top:12px;"><button class="btn btn-accent" onclick="runDeployDemo()"> Загрузить выбранный сейв</button></div>
+            </div>
+            <div class="passport-box">
+              <div style="color:var(--accent); font-weight:700; margin-bottom:10px;"> ПАСПОРТ СТАЛКЕРА // ДОСЬЕ ЗОНЫ</div>
+              <div id="sv-name" style="color:var(--fg-white); font-weight:700; margin-bottom:6px;">СЕЙВ: stalker - autosave</div>
+              <div id="sv-loc">ЛОКАЦИЯ: Кордон (l01_escape)</div>
+              <div id="sv-fac">ГРУППИРОВКА: Сталкер (Одиночка)</div>
+              <div id="sv-date">ДАТА ЗАПИСИ: 14.12.2026 20:57:21</div>
+              <div style="margin-top:8px;">ВРЕМЯ В ЗОНЕ: ⏱ В Зоне: 2 ч 12 мин</div>
+              <div style="color:var(--green); margin-top:10px;"> СБОРКА: 51 мод • DX11 AVX • PBR + SSS23</div>
+            </div>
+          </div>
+        </div>
+        <div id="app-modal-backdrop" class="app-modal-backdrop" onclick="if(event.target===this) closeAppModal()">
+          <div class="app-modal">
+            <div class="app-modal-head">
+              <span id="m-win-title" class="mono">MYLAUNCHER // ОКНО</span>
+              <button class="win-close-btn" onclick="closeAppModal()">✕</button>
+            </div>
+            <div id="m-win-body" class="app-modal-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="page-mods" class="page">
+      <div class="page-intro">
+        <div><div class="kicker">// MODS EXAMPLES &amp; PORTALS</div><h2>Примеры модов для установки и общие каталоги</h2></div>
+        <p>Ниже приведены лишь <strong>примеры популярных аддонов</strong>, которые без проблем ставятся через MYLAUNCHER.</p>
+      </div>
+
+      <div class="notice-banner">
+        <div>
+          <strong>Важно для тестировщиков и друзей:</strong>
+          <p><strong>Статус проекта: Альфа-версия (в разработке).</strong> Представленный на сайте список - это <strong>только пример лично моей сборки</strong> с моими хотфиксами и правками. Сборка всё ещё активно тестируется и допиливается, но сам лаунчер <strong>уже доступен для скачивания и установки базовых модов</strong> (ссылки на общие каталоги ниже). Если при установке сложных аддонов или FOMOD возникнут ошибки - <strong>напишите мне в Telegram</strong>!</p>
+        </div>
+      </div>
+
+      <div class="links-grid">
+        <div class="m-link-card">
+          <span class="m-tag">ПРИМЕР • 01. CORE &amp; UI</span>
+          <h4>Mod Configuration Menu (MCM)</h4>
+          <p>Пример базового системного мода для настройки всех остальных аддонов в меню игры.</p>
+          <a href="https://moddb.com" target="_blank">Общий раздел аддонов ModDB ↗</a>
+        </div>
+
+        <div class="m-link-card">
+          <span class="m-tag">ПРИМЕР • 02. WEAPONS</span>
+          <h4>Boomsticks and Sharpsticks (BaS)</h4>
+          <p>Пример крупного оружейного пака. Лаунчер сам распознаёт патчи совместимости для него.</p>
+          <a href="https://moddb.com" target="_blank">Общий раздел аддонов ModDB ↗</a>
+        </div>
+
+        <div class="m-link-card">
+          <span class="m-tag">ПРИМЕР • 03. FOMOD-АДДОНЫ</span>
+          <h4>FDDA / 3D Scopes / Dux's Kit</h4>
+          <p>Примеры модов со сложным выбором опций при установке - отлично подходят для проверки FOMOD-мастера.</p>
+          <a href="https://moddb.com" target="_blank">Общий раздел аддонов ModDB ↗</a>
+        </div>
+
+        <div class="m-link-card">
+          <span class="m-tag">ПРИМЕР • 04. SHADERS &amp; GRAPHICS</span>
+          <h4>Screen Space Shaders / Atmospherics</h4>
+          <p>Примеры графических аддонов и BAIN-архивов, для которых важен строгий порядок загрузки.</p>
+          <a href="https://github.com" target="_blank">GitHub разработчиков движка/модов ↗</a>
+        </div>
+
+        <div class="m-link-card">
+          <span class="m-tag">КАТАЛОГ РУССКИХ МОДОВ</span>
+          <h4>AP-PRO - Форум модов Anomaly</h4>
+          <p>Общий раздел модификаций, локализаций и сборок для S.T.A.L.K.E.R. Anomaly на русском языке.</p>
+          <a href="https://ap-pro.ru" target="_blank">Перейти на AP-PRO ↗</a>
+        </div>
+
+        <div class="m-link-card" style="border-color: var(--accent);">
+          <span class="m-tag">ОБРАТНАЯ СВЯЗЬ</span>
+          <h4>Нашли баг или сложный мод?</h4>
+          <p>Если какой-то архив не распаковался, криво отсортировался или выдал ошибку - скиньте «Дамп для ИИ» из настроек мне в личку.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;"><a href="https://t.me/deathr0ne" target="_blank" class="mini-btn accent-mini" style="text-decoration:none;">✈ Написать в Telegram (@deathr0ne)</a><button class="mini-btn" onclick="navigate('faq')">Как собрать дамп →</button></div>
+        </div>
+      </div>
+    </section>
+
+        <!-- СТРАНИЦА: ОБНОВЛЕНИЯ (CHANGELOG) -->
+    <section id="page-changelog" class="page">
+      <div class="page-intro">
+        <div><div class="kicker">// RELEASE NOTES &amp; CHANGELOG</div><h2>История обновлений MYLAUNCHER</h2></div>
+        <p>Список новых функций, оптимизаций и исправлений ошибок по версиям.</p>
+      </div>
+
+      <div class="cl-list">
+  <div class="cl-card cl-latest">
+    <div class="cl-head"><div class="cl-ver-wrap"><span class="cl-ver">v15.0 - v17.9 (.NET 8)</span><span class="cl-badge-new">ALPHA BUILD</span></div><span class="cl-date">Декабрь 2026</span></div>
+    <ul class="cl-items">
+      <li><span class="tag-add">+ ДОБАВЛЕНО</span> <span><strong>Умный сканер любых модов ModDB (6 600+ аддонов):</strong> автоматическое определение раздела и описания по сигнатурам файлов (<code>.script</code>, <code>.omf</code>, <code>shaders</code>, <code>ui</code>, DLTX) и защита русификаторов в конце списка.</span></li>
+      <li><span class="tag-add">+ ДОБАВЛЕНО</span> <span><strong>Управление категориями (ПКМ по разделителю):</strong> переименование, создание новых и удаление категорий прямо в списке модов с автосохранением в <code>modlist.txt</code>.</span></li>
+      <li><span class="tag-add">+ ДОБАВЛЕНО</span> <span>Поддержка <strong>xAGNA NPC Animations Overhaul 1.05</strong> и <strong>Monolith Prisoners v0.3</strong> с проверкой конфликтов скорости передвижения и паркура.</span></li>
+    </ul>
+  </div>
+  <div class="cl-card">
+    <div class="cl-head"><div class="cl-ver-wrap"><span class="cl-ver">v14.3 (.NET 8)</span></div><span class="cl-date">Декабрь 2026</span></div>
+    <ul class="cl-items">
+      <li><span class="tag-add">+ ДОБАВЛЕНО</span> <span>Поддержка анимаций <strong>S.T.A.L.K.E.R. 2 HoC Bolt Animation v3</strong>: автоматическое размещение строго ниже оружейных паков и защита от конфликтов <code>snd_bore</code>.</span></li>
+      <li><span class="tag-fix"> ИСПРАВЛЕНО</span> <span>В <strong>Глубоком аудите сборки</strong> добавлена детекция конфигов-пустышек без <code>.omf</code>-моделей и предупреждение о гостинге <code>ssfx_taa</code>.</span></li>
+      <li><span class="tag-upd"> УЛУЧШЕНО</span> <span>Сформирован портативный публичный дистрибутив <code>MYLAUNCHER_v17.9_ALPHA.7z</code> без привязки к локальным путям ПК.</span></li>
+    </ul>
+  </div>
+  <div class="cl-card">
+    <div class="cl-head"><div class="cl-ver-wrap"><span class="cl-ver">v14.0 - v14.2 (.NET 8)</span></div><span class="cl-date">Декабрь 2026</span></div>
+    <ul class="cl-items">
+      <li><span class="tag-add">+ ДОБАВЛЕНО</span> <span>Полная портативность приложения: пути <code>AppDir</code> и <code>Mo2Dir</code> вычисляются динамически относительно папки запуска лаунчера.</span></li>
+      <li><span class="tag-fix"> ИСПРАВЛЕНО</span> <span>Авто-нормализация папок <code>NormalizeGamedataStructure()</code> в установщике FOMOD для архивов без корневой папки <code>gamedata</code>.</span></li>
+      <li><span class="tag-upd"> УЛУЧШЕНО</span> <span>Автоблокировка шлейфов/гостинга в движке при запуске игры и расширение базы знаний на 50+ модов Anomaly.</span></li>
+    </ul>
+  </div>
+  <div class="cl-card">
+    <div class="cl-head"><div class="cl-ver-wrap"><span class="cl-ver">v13.4 (.NET 8)</span></div><span class="cl-date">Декабрь 2026</span></div>
+    <ul class="cl-items">
+      <li><span class="tag-add">+ ДОБАВЛЕНО</span> <span>Новый <strong>Мастер установки FOMOD / BAIN</strong> в едином тёмном стиле лаунчера: без белых рамок Windows, с прогресс-баром и анимациями.</span></li>
+      <li><span class="tag-add">+ ДОБАВЛЕНО</span> <span>Умные русские рекомендации прямо в карточке каждого модуля FOMOD под <em>BaS</em>, <em>3D Scopes</em> и <em>FDDA</em>.</span></li>
+      <li><span class="tag-fix"> ИСПРАВЛЕНО</span> <span>Отображение иконки <code>launcher.ico</code> в шапке окна и на панели задач через <code>IconBitmapDecoder</code>.</span></li>
+    </ul>
+  </div>
+  <div class="cl-card">
+    <div class="cl-head"><div class="cl-ver-wrap"><span class="cl-ver">v13.0 - v13.3 (.NET 8)</span></div><span class="cl-date">Декабрь 2026</span></div>
+    <ul class="cl-items">
+      <li><span class="tag-upd"> ПЕРЕЕЗД</span> <span>Полная миграция движка с .NET Framework 4.8 на современную платформу <strong>.NET 8.0 Desktop (WPF)</strong> и быстрый <code>System.Text.Json</code>.</span></li>
+      <li><span class="tag-fix"> ИСПРАВЛЕНО</span> <span>Устранено дублирование модов при переустановке архивов с точкой/версией и исправлено срабатывание правила <code>dux</code> на модах <em>Redux</em>.</span></li>
+      <li><span class="tag-upd"> УЛУЧШЕНО</span> <span>Мгновенный поиск файлов по кэшу в оперативной памяти без обращения к диску.</span></li>
+    </ul>
+  </div>
+  <div class="cl-card">
+    <div class="cl-head"><div class="cl-ver-wrap"><span class="cl-ver">v9.0 - v12.0</span></div><span class="cl-date">Декабрь 2026</span></div>
+    <ul class="cl-items">
+      <li><span class="tag-add">+ ДОБАВЛЕНО</span> <span>Вкладка <strong>«Сейвы»</strong> с парсингом файлов <code>.scop</code>/<code>.scoc</code> («Паспорт сталкера») и вкладка <strong>«Графика»</strong> с калибровкой <code>user.ltx</code> под железо ПК.</span></li>
+      <li><span class="tag-add">+ ДОБАВЛЕНО</span> <span>Кнопка <strong>« Дамп для ИИ»</strong> в настройках для мгновенного сбора модов, конфликтов и логов <code>xray.log</code> в один файл.</span></li>
+    </ul>
+  </div>
+  <div class="cl-card">
+    <div class="cl-head"><div class="cl-ver-wrap"><span class="cl-ver">v1.0 - v8.0 (Базовая архитектура)</span></div><span class="cl-date">Декабрь 2026</span></div>
+    <ul class="cl-items">
+      <li><span class="tag-add">+ ДОБАВЛЕНО</span> <span>Ядро деплоя модов через жёсткие ссылки Windows (<code>CreateHardLink</code>) за 0.3 секунды без дублирования гигабайт на SSD.</span></li>
+      <li><span class="tag-add">+ ДОБАВЛЕНО</span> <span>Движок <strong>SmartAutoSort</strong> по 5 категориям, живой индикатор пульса сборки (ECG), бэкапы (<code>ModSnapshots</code>) и перетаскивание модов мышью.</span></li>
+    </ul>
+  </div>
+</div>
+    </section>
+    <section id="page-faq" class="page">
+      <div class="page-intro">
+        <div><div class="kicker">// HELP &amp; FEEDBACK</div><h2>Инструкция, частые вопросы и связь с автором</h2></div>
+        <p>Если что-то пошло не так со сложными модами - пиши напрямую, допилим!</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Что делать, если сложный мод установился неправильно или игра вылетела?</summary>
+          <p>В MYLAUNCHER есть встроенная кнопка для быстрой помощи: открой <strong> Настройки</strong> (правый верхний угол) → нажми <strong>« Дамп для ИИ»</strong>. Программа сама соберёт список твоих модов, конфликты скриптов и последний краш-лог <code>xray.log</code> в один текстовый файл на Рабочем столе. Просто скинь этот файл мне в Telegram (<a href="https://t.me/deathr0ne" target="_blank" style="color:var(--green); font-weight:700;">@deathr0ne</a>) - я посмотрю, в чём конфликт, и обновлю автосортировку.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Как работает установщик FOMOD и BAIN в лаунчере?</summary>
+          <p>Нажми <strong>«+ Установить мод»</strong> на вкладке МОДЫ и выбери скачанный архив (<code>.7z</code>, <code>.zip</code> или <code>.rar</code>). Встроенный мастер сам прочитает <code>ModuleConfig.xml</code> (или папки BAIN), покажет картинки модулей и подсветит нужные патчи совместимости (BaS, 3D Scopes, FDDA).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Почему игру и лаунчер нужно распаковать на диск с NTFS?</summary>
+          <p>Для мгновенного подключения модов лаунчер использует жёсткие ссылки Windows (<code>CreateHardLink</code>). Они не дублируют файлы на SSD и подключают десятки гигабайт за доли секунды, но работают только на файловой системе <strong>NTFS</strong>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Лаунчер не запускается на чистой Windows - чего не хватает?</summary>
+          <p>Версия <strong>v17.9</strong> работает на <strong>.NET 8.0 Desktop Runtime (x64)</strong>. Установи пакет с официального сайта Microsoft (кнопка есть на главной странице) и добавь папку с лаунчером в исключения Защитника Windows.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer" style="flex-direction:column; align-items:flex-start; gap:14px;">
+  <div style="width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div>MYLAUNCHER v17.9 ALPHA (.NET 8) // S.T.A.L.K.E.R. ANOMALY STANDALONE &nbsp;•&nbsp; АВТОР: @deathr0ne (Telegram)</div>
+    <div style="display:flex; gap:14px; flex-wrap:wrap;">
+      <a href="https://steampowered.com" target="_blank" rel="noopener" style="color:var(--green); text-decoration:none;">Оригинальные игры S.T.A.L.K.E.R. (Steam) ↗</a>
+      <a href="https://gsc-game.com" target="_blank" rel="noopener" style="color:var(--fg-gray); text-decoration:none;">GSC Game World ↗</a>
+      <a href="https://moddb.com" target="_blank" rel="noopener" style="color:var(--green); text-decoration:none;">S.T.A.L.K.E.R. Anomaly (ModDB) ↗</a>
+      <a href="https://github.com" target="_blank" rel="noopener" style="color:var(--fg-gray); text-decoration:none;">GitHub (Modded Exes) ↗</a>
+    </div>
+  </div>
+  <div style="font-family:var(--font-ui); font-size:11.5px; color:var(--fg-dim); line-height:1.55; border-top:1px solid #1c1c24; padding-top:12px;">
+    <strong>Правовая информация и отказ от ответственности (Disclaimer):</strong> MYLAUNCHER - бесплатная некоммерческая фанатская утилита для управления модификациями. Проект не распространяет дистрибутив оригинальных игр серии S.T.A.L.K.E.R., S.T.A.L.K.E.R. Anomaly или файлы сторонних модификаций - все моды скачиваются пользователями самостоятельно с официальных страниц авторов на ModDB и GitHub. Все права на вселенную и торговые марки S.T.A.L.K.E.R. принадлежат правообладателю - <strong>GSC Game World</strong>. Приобретайте оригинальные игры серии для поддержки разработчиков.
+  </div>
+</footer>
+
+  <div id="toast" class="toast-msg"></div>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
